@@ -14,7 +14,6 @@ A bike-share operations team plans bikes, rebalancing trucks and staff hour by h
 
 The final model cuts the error of a hand-built lookup table by **64 %** and is typically off by about 73 rentals in an hour where demand ranges from 0 to over 3,000.
 
-📑 **[Slide deck (PDF)](presentation.pdf)**: the whole project in 18 slides, from the business problem to the error analysis.
 
 ![Mean rentals per hour of the day for working days, weekends and holidays](reports/figures/daily_pattern.png)
 
