@@ -6,7 +6,7 @@ footer: "Fleet Planner"
 title: Fleet Planner
 description: Predicting hourly bike-share demand in Washington, D.C.
 style: |
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Inter:wght@400;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap');
 
   :root {
     --paper: #faf8f4;
@@ -15,106 +15,100 @@ style: |
     --rule: #cfcac0;
     --navy: #0e2a47;
     --accent: #f47230;
+    --bar: 18px;
   }
 
+  /* signature motif: an orange bar down the left edge of every slide */
   section {
-    background: var(--paper);
+    background: linear-gradient(90deg, var(--accent) 0 var(--bar), var(--paper) var(--bar));
     color: var(--ink);
     font-family: 'Inter', Helvetica, Arial, sans-serif;
     font-size: 24px;
     line-height: 1.45;
-    padding: 96px 80px 64px 80px;
+    padding: 104px 80px 64px 96px;
     justify-content: flex-start;
   }
 
   section h1, section h2 {
-    font-family: 'Fraunces', Georgia, serif;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
     color: inherit;
     margin: 0 0 28px 0;
   }
-  section h2 { font-size: 46px; font-weight: 700; max-width: 820px; }
+  section h2 { font-size: 50px; max-width: 860px; }
   section p, section li { color: var(--muted); }
+  section > p { max-width: 900px; }
   section strong { color: var(--ink); font-weight: 600; }
+  section code { background: rgba(0,0,0,0.06); color: inherit; }
 
-  /* signature motif: every slide is stamped with an hour of the day */
+  /* the header is a spaced uppercase kicker naming the section */
   header {
-    position: absolute;
-    top: 34px; left: 80px; right: 80px;
-    display: flex; align-items: center; gap: 16px;
-    font-size: 15px; font-weight: 600; letter-spacing: 0.14em;
-    color: var(--muted);
+    position: absolute; top: 44px; left: 96px;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 500;
+    font-size: 16px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent);
   }
-  header::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
-  header::before {
-    content: ''; position: absolute; right: -4px; top: 50%;
-    width: 8px; height: 8px; border-radius: 50%;
-    background: currentColor; transform: translateY(-50%);
-  }
-  footer { left: 80px; bottom: 26px; font-size: 13px; letter-spacing: 0.1em; color: var(--muted); }
+  footer { left: 96px; bottom: 26px; font-size: 13px; letter-spacing: 0.1em; color: var(--muted); }
   section::after { right: 80px; bottom: 26px; font-size: 13px; color: var(--muted); }
 
-  section.split h2 { font-size: 38px; }
+  section.split h2 { font-size: 40px; }
 
-  /* cover: typographic monument on navy */
-  section.cover { background: var(--navy); color: var(--paper); justify-content: flex-end; padding-bottom: 80px; }
-  section.cover header { color: #9fb2c8; }
-  section.cover header::after { background: #3c5675; }
-  section.cover h1 { font-size: 150px; font-weight: 900; line-height: 0.9; max-width: 7ch; margin-bottom: 36px; }
-  section.cover p { color: #c9d4e0; font-size: 28px; max-width: 760px; margin: 0; }
-  section.cover p:last-of-type { font-size: 16px; letter-spacing: 0.08em; margin-top: 48px; color: #9fb2c8; }
-
-  /* dark contrast slide */
-  section.dark { background: var(--navy); color: var(--paper); }
-  section.dark p, section.dark li { color: #c9d4e0; }
+  /* navy slides keep the bar */
+  section.cover, section.dark {
+    background: linear-gradient(90deg, var(--accent) 0 var(--bar), var(--navy) var(--bar));
+    color: var(--paper);
+  }
+  section.cover p, section.dark p, section.dark li { color: #c9d4e0; }
   section.dark strong { color: var(--paper); }
-  section.dark header { color: #9fb2c8; }
-  section.dark header::after { background: #3c5675; }
-  section.dark footer, section.dark::after { color: #9fb2c8; }
+  section.dark code { background: rgba(255,255,255,0.12); }
+  section.cover footer, section.dark footer, section.dark::after { color: #9fb2c8; }
 
-  /* hero metric: the number is the headline (the only place the accent is used) */
+  /* cover */
+  section.cover { justify-content: flex-end; padding-bottom: 80px; }
+  section.cover h1 { font-size: 168px; line-height: 0.88; letter-spacing: -0.045em; max-width: 6ch; margin-bottom: 40px; }
+  section.cover p { font-size: 28px; max-width: 720px; margin: 0; }
+  section.cover p:nth-of-type(2) { font-size: 16px; letter-spacing: 0.1em; margin-top: 44px; color: #9fb2c8; }
+
+  /* hero metric: the number is the headline */
   section.hero {
-    display: grid; grid-template-columns: 5fr 6fr; column-gap: 56px;
+    display: grid; grid-template-columns: 5fr 5fr; column-gap: 56px;
     align-content: center;
   }
   section.hero h1 {
     grid-column: 1; grid-row: 1 / span 4; align-self: center;
-    font-size: 210px; font-weight: 900; color: var(--accent); letter-spacing: -0.05em; margin: 0;
+    font-size: 230px; color: var(--accent); letter-spacing: -0.06em; line-height: 1; margin: 0;
   }
-  section.hero h2, section.hero p, section.hero ul { grid-column: 2; margin-top: 0; }
-  section.hero h2 { font-size: 40px; }
+  section.hero h2, section.hero p, section.hero ul, section.hero blockquote { grid-column: 2; margin-top: 0; }
+  section.hero h2 { font-size: 42px; }
 
   /* cards of unequal size */
   section.cards ul {
     list-style: none; padding: 0; margin-top: 12px;
-    display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 20px;
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 24px;
   }
-  section.cards li {
-    border-top: 3px solid currentColor; padding: 18px 4px 0 0; font-size: 21px;
-  }
-  section.cards li:first-child { font-size: 24px; }
-  section.cards li strong { display: block; font-family: 'Fraunces', Georgia, serif; font-size: 30px; margin-bottom: 8px; }
+  section.cards li { border-top: 4px solid var(--accent); padding: 18px 4px 0 0; font-size: 21px; }
+  section.cards li:first-child { font-size: 23px; }
+  section.cards li strong { display: block; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.02em; margin-bottom: 8px; }
 
   /* horizontal process track */
   section.track ol {
     list-style: none; padding: 0; margin-top: 64px; position: relative;
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
   }
-  section.track ol::before {
-    content: ''; position: absolute; top: 8px; left: 0; right: 0; height: 1px; background: var(--rule);
-  }
+  section.track ol::before { content: ''; position: absolute; top: 8px; left: 0; right: 0; height: 2px; background: var(--rule); }
   section.track li { position: relative; padding-top: 40px; font-size: 20px; }
   section.track li::before {
-    content: ''; position: absolute; top: 2px; left: 0;
-    width: 14px; height: 14px; border-radius: 50%; background: var(--ink);
+    content: ''; position: absolute; top: 1px; left: 0;
+    width: 16px; height: 16px; background: var(--ink);
   }
   section.track li:last-child::before { background: var(--accent); }
-  section.track li strong { display: block; font-family: 'Fraunces', Georgia, serif; font-size: 44px; line-height: 1; margin: 4px 0 6px; }
+  section.track li strong { display: block; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 50px; letter-spacing: -0.04em; line-height: 1; margin: 4px 0 6px; }
 
   /* tables without grid lines */
   table { border-collapse: collapse; font-size: 22px; margin-top: 8px; }
-  th { font-family: 'Fraunces', Georgia, serif; font-weight: 700; text-align: left; border-bottom: 2px solid var(--ink); padding: 10px 28px 10px 0; background: none; }
+  th { font-family: 'Space Grotesk', sans-serif; font-weight: 700; text-align: left; border-bottom: 2px solid var(--ink); padding: 10px 28px 10px 0; background: none; }
   td { padding: 10px 28px 10px 0; border: none; color: var(--muted); background: none; }
   tr { background: none !important; }
   tr:nth-child(even) td { background: #f1ede5; }
@@ -123,12 +117,18 @@ style: |
   blockquote { border: none; padding: 0; margin: 28px 0 0 0; font-size: 16px; color: var(--muted); }
   blockquote p { color: inherit; }
   section.dark blockquote, section.dark blockquote p { color: #9fb2c8; }
-  section.hero blockquote { grid-column: 2; }
   section.track blockquote { margin-top: 48px; }
+
+  /* small line illustrations, placed absolutely so they never push the text */
+  img[alt~="illo"] { position: absolute; }
+  img[alt~="bike"] { right: 110px; bottom: 96px; width: 330px; }
+  img[alt~="clock"] { right: 90px; top: 92px; width: 170px; }
+  img[alt~="rain"] { right: 96px; top: 70px; width: 150px; }
+  img[alt~="calendar"] { right: 110px; top: 120px; width: 190px; }
 ---
 
 <!-- _class: cover -->
-<!-- _header: "00:00" -->
+<!-- _header: "Portfolio project · 2026" -->
 <!-- _paginate: false -->
 <!-- _footer: "" -->
 
@@ -138,9 +138,13 @@ Predicting hourly bike-share demand in Washington, D.C. from the calendar and th
 
 KHALDOUN ALHANAWI · AI & ML ENGINEERING BOOTCAMP · 2026
 
+![illo bike](illustrations/bike.svg)
+
 ---
 
-<!-- _header: "06:00" -->
+<!-- _header: "The problem" -->
+
+![illo clock](illustrations/clock.svg)
 
 ## The operations team plans every hour, and no two hours are alike
 
@@ -153,7 +157,7 @@ Bikes at stations, rebalancing trucks and staff on duty are all planned **hour b
 ---
 
 <!-- _class: hero -->
-<!-- _header: "07:00" -->
+<!-- _header: "The data" -->
 
 # 17,520
 
@@ -166,7 +170,7 @@ Random **80/20 split**. The test hours stay locked until the very end; every dec
 ---
 
 <!-- _class: split -->
-<!-- _header: "08:00" -->
+<!-- _header: "Exploration" -->
 
 ![bg right:62% contain figure](figures/daily_pattern.png)
 
@@ -181,7 +185,7 @@ The day type changes the **shape** of the day, not just its level.
 ---
 
 <!-- _class: dark cards -->
-<!-- _header: "09:00" -->
+<!-- _header: "Data quality" -->
 
 ## Two traps caught before any model was trained
 
@@ -192,7 +196,7 @@ The day type changes the **shape** of the day, not just its level.
 ---
 
 <!-- _class: hero -->
-<!-- _header: "10:00" -->
+<!-- _header: "Baseline" -->
 
 # 350
 
@@ -207,7 +211,7 @@ It already cuts the error of predicting the overall mean (636) almost in half. H
 ---
 
 <!-- _class: split -->
-<!-- _header: "11:00" -->
+<!-- _header: "Simple models" -->
 
 ![bg left:55% contain figure](figures/cv_simple_models.png)
 
@@ -222,7 +226,7 @@ A decision tree finds the interactions on its own, including "warm *and* dry *an
 ---
 
 <!-- _class: track -->
-<!-- _header: "12:00" -->
+<!-- _header: "Ensembles" -->
 
 ## Three ensembles tuned with Optuna, then stacked
 
@@ -244,7 +248,7 @@ A decision tree finds the interactions on its own, including "warm *and* dry *an
 ---
 
 <!-- _class: hero -->
-<!-- _header: "13:00" -->
+<!-- _header: "Final model" -->
 
 # 122
 
@@ -259,7 +263,7 @@ Cross-validation and test agree for every model, so the score holds on unseen ho
 ---
 
 <!-- _class: split -->
-<!-- _header: "14:00" -->
+<!-- _header: "Results" -->
 
 ![bg right:58% contain figure](figures/test_rmse_all_models.png)
 
@@ -273,7 +277,7 @@ Voting and stacking on top: **−1**.
 
 ---
 
-<!-- _header: "15:00" -->
+<!-- _header: "Model choice" -->
 
 ## Stacking wins by 1.1, inside the noise. CatBoost alone is the practical pick.
 
@@ -288,7 +292,7 @@ The stacking Ridge leans on CatBoost (0.77) and XGBoost (0.36) and gives the for
 
 ---
 
-<!-- _header: "16:00" -->
+<!-- _header: "Error analysis" -->
 
 ## On average, the model reproduces the day within ±34 rentals per hour
 
@@ -297,7 +301,9 @@ The stacking Ridge leans on CatBoost (0.77) and XGBoost (0.36) and gives the for
 ---
 
 <!-- _class: cards -->
-<!-- _header: "17:00" -->
+<!-- _header: "Error analysis" -->
+
+![illo rain](illustrations/rain.svg)
 
 ## The biggest misses come from what the data can't see
 
@@ -310,7 +316,9 @@ Errors also grow with demand: ≈ 26 rentals below 250 predicted, ≈ 147 above 
 ---
 
 <!-- _class: dark -->
-<!-- _header: "18:00" -->
+<!-- _header: "Next steps" -->
+
+![illo calendar](illustrations/calendar.svg)
 
 ## What I'd build next
 
