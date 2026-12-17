@@ -122,7 +122,7 @@ style: |
 
   /* small line illustrations, placed absolutely so they never push the text */
   img[alt~="illo"] { position: absolute; }
-  img[alt~="bike"] { right: 130px; top: 100px; width: 290px; }
+  img[alt~="bike"] { right: 110px; top: 90px; width: 320px; }
   img[alt~="calendar"] { right: 110px; top: 120px; width: 190px; }
 ---
 

@@ -143,7 +143,7 @@ All random steps use a fixed seed (`RANDOM_STATE = 42`), so the numbers above ar
 
 Rentals data © Capital Bikeshare, used under the [Capital Bikeshare Data License Agreement](https://capitalbikeshare.com/data-license-agreement). Weather data by [Open-Meteo.com](https://open-meteo.com/), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Slide-deck bike icon from [Tabler Icons](https://tabler.io/icons) (MIT License).
+Slide-deck bicycle icon from [Phosphor Icons](https://phosphoricons.com) (MIT License).
 
 Built during the AI & Machine Learning Engineering bootcamp at neuefische.
 
