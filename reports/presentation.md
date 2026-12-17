@@ -18,14 +18,17 @@ style: |
     --bar: 18px;
   }
 
-  /* signature motif: an orange bar down the left edge of every slide */
+  /* signature motif: an orange bar down the left edge of every slide.
+     A solid border, not a gradient, so it stays crisp in PDF exports. */
   section {
-    background: linear-gradient(90deg, var(--accent) 0 var(--bar), var(--paper) var(--bar));
+    box-sizing: border-box;
+    background: var(--paper);
+    border-left: var(--bar) solid var(--accent);
     color: var(--ink);
     font-family: 'Inter', Helvetica, Arial, sans-serif;
     font-size: 24px;
     line-height: 1.45;
-    padding: 104px 80px 64px 96px;
+    padding: 104px 80px 64px 78px;
     justify-content: flex-start;
   }
 
@@ -46,19 +49,19 @@ style: |
 
   /* the header is a spaced uppercase kicker naming the section */
   header {
-    position: absolute; top: 44px; left: 96px;
+    position: absolute; top: 44px; left: 78px;
     font-family: 'Space Grotesk', sans-serif; font-weight: 500;
     font-size: 16px; letter-spacing: 0.22em; text-transform: uppercase;
     color: var(--accent);
   }
-  footer { left: 96px; bottom: 26px; font-size: 13px; letter-spacing: 0.1em; color: var(--muted); }
+  footer { left: 78px; bottom: 26px; font-size: 13px; letter-spacing: 0.1em; color: var(--muted); }
   section::after { right: 80px; bottom: 26px; font-size: 13px; color: var(--muted); }
 
   section.split h2 { font-size: 40px; }
 
   /* navy slides keep the bar */
   section.cover, section.dark {
-    background: linear-gradient(90deg, var(--accent) 0 var(--bar), var(--navy) var(--bar));
+    background: var(--navy);
     color: var(--paper);
   }
   section.cover p, section.dark p, section.dark li { color: #c9d4e0; }
@@ -84,6 +87,15 @@ style: |
   section.hero h2, section.hero p, section.hero ul, section.hero blockquote { grid-column: 2; margin-top: 0; }
   section.hero h2 { font-size: 42px; }
   section.hero.long h1 { font-size: 180px; }
+  /* label under a hero number: what it measures and in which unit */
+  section.hero h1::after {
+    display: block; margin-top: 14px;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 500;
+    font-size: 20px; letter-spacing: 0.2em; line-height: 1.35; text-transform: uppercase;
+    color: var(--muted);
+  }
+  section.hero.cv-error h1::after { content: 'Cross-validated RMSE · rentals per hour'; }
+  section.hero.test-error h1::after { content: 'Test RMSE · rentals per hour'; }
 
   /* cards of unequal size */
   section.cards ul {
@@ -115,6 +127,13 @@ style: |
   tr:nth-child(even) td { background: #f1ede5; }
 
   img[alt~="figure"] { border: 1px solid #ebe6dc; }
+
+  /* compact table for the data preview slide */
+  section.datatable h2 { font-size: 38px; margin-bottom: 18px; }
+  section.datatable table { font-size: 16px; margin-top: 0; }
+  section.datatable th { padding: 6px 32px 6px 0; }
+  section.datatable td { padding: 4px 32px 4px 0; }
+  section.datatable td:first-child code { background: none; padding: 0; color: var(--ink); font-weight: 600; }
   blockquote { border: none; padding: 0; margin: 28px 0 0 0; font-size: 16px; color: var(--muted); }
   blockquote p { color: inherit; }
   section.dark blockquote, section.dark blockquote p { color: #9fb2c8; }
@@ -127,7 +146,7 @@ style: |
 ---
 
 <!-- _class: cover -->
-<!-- _header: "Portfolio project · 2026" -->
+<!-- _header: "Supervised machine learning" -->
 <!-- _paginate: false -->
 <!-- _footer: "" -->
 
@@ -135,7 +154,7 @@ style: |
 
 Predicting hourly bike-share demand in Washington, D.C. from the calendar and the weather.
 
-KHALDOUN ALHANAWI · AI & ML ENGINEERING BOOTCAMP · 2026
+Khaldoun Alhanawi · AGENTIC MACHINE LEARNING NEUEFISCHE · 2026
 
 ![illo bike](illustrations/bike.svg)
 
@@ -166,6 +185,29 @@ Random **80/20 split**. The test hours stay locked until the very end; every dec
 
 ---
 
+<!-- _class: datatable -->
+<!-- _header: "The data" -->
+
+## One row per hour: the calendar, the weather and the count
+
+| Column | Summer rush hour | Christmas evening | In the model |
+|---|---:|---:|---|
+| `datetime` | 2025-07-15 17:00 | 2025-12-25 17:00 | split into hour, weekday, month, year |
+| `rentals` | **2,704** | **296** | **target** |
+| `casual` | 727 | 120 | dropped: part of the target |
+| `member` | 1,977 | 176 | dropped: part of the target |
+| `temperature` (°C) | 30.2 | 12.7 | feature |
+| `feels_like` (°C) | 34.1 | 10.0 | dropped: duplicate of temperature |
+| `humidity` (%) | 61 | 65 | feature |
+| `precipitation` (mm) | 0.1 | 0.0 | feature |
+| `snowfall` (cm) | 0.0 | 0.0 | feature |
+| `wind_speed` (km/h) | 6.6 | 11.8 | feature |
+| `cloud_cover` (%) | 32 | 86 | feature |
+| `weather_code` (WMO) | 51 | 3 | dropped: binned copy of rain, snow, clouds |
+| `holiday` | | Christmas Day | turned into an `is_holiday` flag |
+
+---
+
 <!-- _class: split -->
 <!-- _header: "Exploration" -->
 
@@ -181,6 +223,31 @@ The day type changes the **shape** of the day, not just its level.
 
 ---
 
+<!-- _header: "Exploration" -->
+
+## Warmer means busier up to 31 °C. Rain cuts rentals. Humidity just follows the clock.
+
+![figure wide w:1104](figures/weather_effects.png)
+
+> Temperature and rain use daytime hours only (7:00–20:00), so the time of day does not distort the comparison. Humidity is highest at night, when rentals are low anyway.
+
+---
+
+<!-- _class: split -->
+<!-- _header: "Data quality" -->
+
+![bg right:50% contain figure](figures/correlations.png)
+
+## The correlation matrix pointed straight at the problems
+
+**temperature ↔ feels_like: 0.99.** The same column twice, so `feels_like` goes.
+
+**casual and member** track rentals almost perfectly, because they add up to it.
+
+**Precipitation ≈ 0**, yet rain lowers rentals: correlation only sees straight lines.
+
+---
+
 <!-- _class: dark cards -->
 <!-- _header: "Data quality" -->
 
@@ -192,18 +259,16 @@ The day type changes the **shape** of the day, not just its level.
 
 ---
 
-<!-- _class: hero -->
+<!-- _class: hero cv-error -->
 <!-- _header: "Baseline" -->
 
 # 350
 
-## the bar every model has to beat
+## A simple lookup table misses by 350 rentals an hour. Every model has to beat that.
 
-A lookup table anyone could build by hand: **mean rentals for the same hour on the same type of day.**
+The rule: **predict the mean rentals for the same hour on the same type of day**, a table anyone could build by hand.
 
-It already cuts the error of predicting the overall mean (636) almost in half. Hour and day type explain most of the pattern.
-
-> Cross-validated RMSE, rentals per hour
+It already halves the error of always predicting the overall mean (636). Hour and day type explain most of the pattern.
 
 ---
 
@@ -244,12 +309,12 @@ A decision tree finds the interactions on its own, including "warm *and* dry *an
 
 ---
 
-<!-- _class: hero -->
+<!-- _class: hero test-error -->
 <!-- _header: "Final model" -->
 
 # 122
 
-## rentals per hour: the test error of the final model
+## On hours it has never seen, the final model misses by 122 rentals an hour.
 
 **R² 0.963** · typical miss (MAE) **73 rentals**
 
@@ -297,6 +362,16 @@ The stacking Ridge leans on CatBoost (0.77) and XGBoost (0.36) and gives the for
 
 ---
 
+<!-- _header: "Error analysis" -->
+
+## Errors grow with demand and are widest at rush hour
+
+![figure wide w:1000](figures/residuals.png)
+
+> Left: the funnel widens as demand grows. Right: near zero at night, widest at 8:00 and 16:00–19:00.
+
+---
+
 <!-- _class: cards -->
 <!-- _header: "Error analysis" -->
 
@@ -325,4 +400,4 @@ Use **last hour's rain** as a feature.
 
 **Widen CatBoost's depth range**: the best value sits at its upper limit.
 
-> Code, notebooks and full results: github.com/khaldounalhanawi/fleet-planner
+> Code, notebooks and full results: github.com/khaldounalhanawi/fleet_planner
