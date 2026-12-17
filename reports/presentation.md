@@ -40,6 +40,7 @@ style: |
   section h2 { font-size: 50px; max-width: 860px; }
   section p, section li { color: var(--muted); }
   section > p { max-width: 900px; }
+  section > p:has(img[alt~="wide"]) { max-width: none; margin: 0; }
   section strong { color: var(--ink); font-weight: 600; }
   section code { background: rgba(0,0,0,0.06); color: inherit; }
 
@@ -82,14 +83,14 @@ style: |
   }
   section.hero h2, section.hero p, section.hero ul, section.hero blockquote { grid-column: 2; margin-top: 0; }
   section.hero h2 { font-size: 42px; }
+  section.hero.long h1 { font-size: 180px; }
 
   /* cards of unequal size */
   section.cards ul {
     list-style: none; padding: 0; margin-top: 12px;
-    display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 24px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; align-items: start;
   }
-  section.cards li { border-top: 4px solid var(--accent); padding: 18px 4px 0 0; font-size: 21px; }
-  section.cards li:first-child { font-size: 23px; }
+  section.cards li { border-top: 4px solid var(--accent); padding: 18px 4px 0 0; margin: 0 !important; font-size: 21px; }
   section.cards li strong { display: block; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.02em; margin-bottom: 8px; }
 
   /* horizontal process track */
@@ -97,10 +98,10 @@ style: |
     list-style: none; padding: 0; margin-top: 64px; position: relative;
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
   }
-  section.track ol::before { content: ''; position: absolute; top: 8px; left: 0; right: 0; height: 2px; background: var(--rule); }
-  section.track li { position: relative; padding-top: 40px; font-size: 20px; }
+  section.track ol::before { content: ''; position: absolute; top: 7px; left: 0; right: 0; height: 2px; background: var(--rule); }
+  section.track li { position: relative; padding-top: 40px; margin: 0 !important; font-size: 20px; }
   section.track li::before {
-    content: ''; position: absolute; top: 1px; left: 0;
+    content: ''; position: absolute; top: 0; left: 0;
     width: 16px; height: 16px; background: var(--ink);
   }
   section.track li:last-child::before { background: var(--accent); }
@@ -121,9 +122,7 @@ style: |
 
   /* small line illustrations, placed absolutely so they never push the text */
   img[alt~="illo"] { position: absolute; }
-  img[alt~="bike"] { right: 110px; bottom: 96px; width: 330px; }
-  img[alt~="clock"] { right: 90px; top: 92px; width: 170px; }
-  img[alt~="rain"] { right: 96px; top: 70px; width: 150px; }
+  img[alt~="bike"] { right: 130px; top: 100px; width: 290px; }
   img[alt~="calendar"] { right: 110px; top: 120px; width: 190px; }
 ---
 
@@ -144,8 +143,6 @@ KHALDOUN ALHANAWI · AI & ML ENGINEERING BOOTCAMP · 2026
 
 <!-- _header: "The problem" -->
 
-![illo clock](illustrations/clock.svg)
-
 ## The operations team plans every hour, and no two hours are alike
 
 Bikes at stations, rebalancing trucks and staff on duty are all planned **hour by hour**. A summer Tuesday at 17:00 and a rainy Sunday morning in January need completely different plans.
@@ -156,7 +153,7 @@ Bikes at stations, rebalancing trucks and staff on duty are all planned **hour b
 
 ---
 
-<!-- _class: hero -->
+<!-- _class: hero long -->
 <!-- _header: "The data" -->
 
 # 17,520
@@ -213,7 +210,7 @@ It already cuts the error of predicting the overall mean (636) almost in half. H
 <!-- _class: split -->
 <!-- _header: "Simple models" -->
 
-![bg left:55% contain figure](figures/cv_simple_models.png)
+![bg right:55% contain figure](figures/cv_simple_models.png)
 
 ## A single tree learns the daily shape that Ridge can't
 
@@ -296,20 +293,18 @@ The stacking Ridge leans on CatBoost (0.77) and XGBoost (0.36) and gives the for
 
 ## On average, the model reproduces the day within ±34 rentals per hour
 
-![figure w:1120](figures/actual_vs_predicted.png)
+![figure wide w:1104](figures/actual_vs_predicted.png)
 
 ---
 
 <!-- _class: cards -->
 <!-- _header: "Error analysis" -->
 
-![illo rain](illustrations/rain.svg)
-
 ## The biggest misses come from what the data can't see
 
-- **Special days.** The day before Thanksgiving: 1,090 rentals vs. 2,165 predicted. Juneteenth on a Thursday: 756 vs. 2,007. Only official holidays are flagged.
-- **Events.** 1 July 2026, 22:00: 1,546 vs. 701, likely 4th-of-July events.
-- **Showers.** The model sees rain only in the same hour, not the downpour just before.
+- **📅 Special days.** The day before Thanksgiving: 1,090 rentals vs. 2,165 predicted. Juneteenth on a Thursday: 756 vs. 2,007. Only official holidays are flagged.
+- **🎉 Events.** 1 July 2026, 22:00: 1,546 vs. 701, likely 4th-of-July events.
+- **🌧️ Showers.** The model sees rain only in the same hour, not the downpour just before.
 
 Errors also grow with demand: ≈ 26 rentals below 250 predicted, ≈ 147 above 2,000. **Rush hours need a buffer.**
 
