@@ -1,3 +1,5 @@
+> 📊 **For presentation format, please [click here](presentation.pdf).**
+
 # Fleet Planner
 
 **Predicting hourly bike-share demand in Washington, D.C. from the calendar and the weather.**
