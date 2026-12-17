@@ -400,4 +400,4 @@ Use **last hour's rain** as a feature.
 
 **Widen CatBoost's depth range**: the best value sits at its upper limit.
 
-> Code, notebooks and full results: github.com/khaldounalhanawi/fleet_planner
+> Code, notebooks and full results: github.com/khaldounalhanawi/FleetPlanner

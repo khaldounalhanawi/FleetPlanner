@@ -12,6 +12,8 @@ A bike-share operations team plans bikes, rebalancing trucks and staff hour by h
 
 The final model cuts the error of a hand-built lookup table by **64 %** and is typically off by about 73 rentals in an hour where demand ranges from 0 to over 3,000.
 
+📑 **[Slide deck (PDF)](presentation.pdf)**: the whole project in 18 slides, from the business problem to the error analysis.
+
 ![Mean rentals per hour of the day for working days, weekends and holidays](reports/figures/daily_pattern.png)
 
 ---
@@ -77,7 +79,8 @@ The final model cuts the error of a hand-built lookup table by **64 %** and is t
 ## Project structure
 
 ```
-fleet-planner/
+FleetPlanner/
+├── presentation.pdf              slide deck, exported from reports/presentation.md
 ├── data/
 │   ├── README.md                 sources, licenses, column descriptions
 │   └── raw/bike_sharing.csv
@@ -99,7 +102,7 @@ fleet-planner/
 ├── tests/                        unit tests for prepare() and the rule baseline
 ├── reports/
 │   ├── figures/                  figures written by the notebooks
-│   └── presentation.md           slide deck (Marp)
+│   └── presentation.md           slide deck source (Marp)
 └── assets/                       workflow diagram and its Mermaid source
 ```
 
@@ -108,8 +111,8 @@ fleet-planner/
 Requires [uv](https://docs.astral.sh/uv/) and Python 3.13.
 
 ```bash
-git clone <repo-url>
-cd fleet-planner
+git clone git@github.com:khaldounalhanawi/FleetPlanner.git
+cd FleetPlanner
 uv sync
 ```
 
